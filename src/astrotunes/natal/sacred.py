@@ -20,11 +20,14 @@ class NatalData:
 
 
 def _from_sacred_brain() -> NatalData | None:
-    if not shutil.which("sacred-search"):
+    # agent-memory-search is the current name; sacred-search is its legacy
+    # alias, kept for hosts that only have that.
+    search = shutil.which("agent-memory-search") or shutil.which("sacred-search")
+    if not search:
         return None
     try:
         out = subprocess.run(
-            ["sacred-search", "natal chart birth date time place", "david", "5"],
+            [search, "natal chart birth date time place", "david", "5"],
             capture_output=True, text=True, timeout=8,
         )
     except (subprocess.TimeoutExpired, OSError):

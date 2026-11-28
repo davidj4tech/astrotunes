@@ -13,7 +13,7 @@ and Claude does the synthesis.
 
 ## Inputs
 
-- **Natal chart** — loaded from Sacred Brain (`sacred-search`) with
+- **Natal chart** — loaded from agent-memory (`agent-memory-search`) with
   fallback prompt
 - **Current transits** — computed via `kerykeion` (Swiss Ephemeris)
 - **Human Design bodygraph** — computed from the same birth data (see below)
