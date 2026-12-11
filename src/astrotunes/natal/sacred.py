@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import os
 import subprocess
 import sys
 from dataclasses import asdict, dataclass
@@ -29,6 +30,9 @@ def _from_sacred_brain() -> NatalData | None:
         out = subprocess.run(
             [search, "natal chart birth date time place", "david", "5"],
             capture_output=True, text=True, timeout=8,
+            # A fixed lookup, run hourly by the music bed: not a recall, so
+            # don't let it count toward what the memory dream promotes.
+            env={**os.environ, "AGENT_MEMORY_SEARCH_REPORT": "0"},
         )
     except (subprocess.TimeoutExpired, OSError):
         return None
